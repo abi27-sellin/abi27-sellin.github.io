@@ -139,7 +139,7 @@
 
   async function loadNames() {
     try {
-      const list = sortStudents(await api.listStudents(), "first");
+      const list = sortStudents(await api.listStudents(), "last");
       sel.innerHTML = "";
       sel.append(el("option", { value: "", text: list.length ? "Bitte auswählen …" : "Noch keine Namen eingetragen" }));
       list.forEach((s) => sel.append(el("option", { value: s.id, text: s.name })));
